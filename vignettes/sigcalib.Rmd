@@ -1,0 +1,74 @@
+---
+title: "Calibrating gene-signature replication with sigcalib"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Calibrating gene-signature replication with sigcalib}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r setup, include = FALSE}
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>")
+library(sigcalib)
+```
+
+## 1. Prepare cohorts
+
+`prepare_cohort()` takes a log-scale genes x samples matrix with gene symbols as row names and a 0/1 label
+vector (1 = case). It stores within-sample rank percentiles, expression deciles and per-gene standardised mean
+differences, which are used to learn gene directions from training cohorts only.
+
+Here we simulate three training cohorts and one held-out cohort in which 40% of genes follow a case-control
+composition shift and four signal genes carry a disease-specific effect.
+
+```{r}
+sm <- simulate_cohorts(n_case = 20, n_ctrl = 20, k = 4, delta = 1, shift = 1, G = 500, seed = 1)
+names(sm$cohorts)
+```
+
+## 2. Leave-one-cohort-out audit against matched random gene sets
+
+```{r}
+a <- loco_audit(sm$signal, sm$cohorts, B = 200, seed = 1, return_null = TRUE)
+a[, c("heldout", "auc", "null_median", "null_q95", "informative", "exceeds_null")]
+```
+
+A cohort is *informative* only if random gene sets of the same size and expression profile cannot already reach an
+AUC of 1 (null q95 < 0.999). Small cohorts frequently fail this check.
+
+```{r}
+cohort_informativeness(sm$cohorts, "H", sig_size = 4, B = 200)$null_q95
+```
+
+## 3. Multiplicity and chance expectation across many signatures
+
+`replication_calls()` combines per-cohort empirical p-values (Fisher and Stouffer) and applies Benjamini-Hochberg
+across signatures. `null_replication_count()` applies the same rules to pseudo-signatures drawn from each
+signature's own null, giving the number of signatures expected to "replicate" by chance.
+
+```{r}
+aud <- list(signal = a,
+            random = loco_audit(paste0("G", 300:303), sm$cohorts, B = 200, seed = 2, return_null = TRUE),
+            composition = loco_audit(sm$composition[1:4], sm$cohorts, B = 200, seed = 3, return_null = TRUE))
+replication_calls(aud)
+null_replication_count(aud, R = 200, seed = 1)$summary
+```
+
+Note that a signature built from composition-tracking genes can exceed the matched null: the matched null
+calibrates against *random* genes, not against tissue composition. Use `composition_baseline()` alongside.
+
+## 4. Planning a validation cohort
+
+`simulate_operating_characteristics()` estimates the false-positive rate (random signature, `delta = 0`) and power
+(`delta > 0`) of the replication decision for a planned cohort size, imbalance, signature size and composition
+shift. Treat the output as cohort- and effect-size-specific, not as a universal sample-size rule.
+
+```{r}
+rbind(simulate_operating_characteristics(5, 5, k = 4, delta = 0, shift = 1, signature = "random", reps = 30, B = 100, G = 300),
+      simulate_operating_characteristics(5, 5, k = 4, delta = 1, shift = 1, signature = "signal", reps = 30, B = 100, G = 300))
+```
+
+## 5. Data-integrity checks
+
+`qc_sex_concordance()`, `qc_marker_sanity()` and `qc_symbol_split()` flag sex-label swaps, probe-value
+misalignment (tissue markers at background percentile) and gene-symbol version splits before merging datasets.

@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "If you use sigcalib, please cite it as below."
+title: "sigcalib: Null-Calibrated Benchmarking and Quality Control of Transcriptomic Gene Signatures"
+version: 0.2.0
+date-released: 2026-12-08
+license: MIT
+repository-code: "https://github.com/wcs52113140123-pixel/sigcalib"
+authors:
+  - alias: wcs521

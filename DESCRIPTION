@@ -1,0 +1,22 @@
+Package: sigcalib
+Type: Package
+Title: Null-Calibrated Benchmarking and Quality Control of Transcriptomic Gene Signatures
+Version: 0.2.0
+Authors@R: person("wcs521", role = c("aut", "cre"), email = "268513726+wcs52113140123-pixel@users.noreply.github.com")
+Description: Re-scores published gene signatures with a uniform rank-based protocol, evaluates them by
+    leave-one-cohort-out validation against size- and expression-matched random gene sets, quantifies whether a
+    validation cohort is informative (can a signature beat random gene sets at all?), combines per-cohort empirical
+    p-values with multiplicity control, estimates the number of signatures expected to pass a replication rule by
+    chance, simulates operating characteristics of the replication decision, benchmarks signatures against single
+    cell-composition baselines, and runs data-integrity checks (sex-label concordance, marker sanity, gene-symbol
+    version splits).
+License: MIT + file LICENSE
+URL: https://github.com/wcs52113140123-pixel/sigcalib
+BugReports: https://github.com/wcs52113140123-pixel/sigcalib/issues
+Encoding: UTF-8
+Depends: R (>= 4.1)
+Imports: stats
+Suggests: org.Hs.eg.db, AnnotationDbi, testthat (>= 3.0.0), knitr, rmarkdown
+VignetteBuilder: knitr
+Config/testthat/edition: 3
+Config/roxygen2/version: 8.1.0
