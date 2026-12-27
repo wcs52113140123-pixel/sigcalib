@@ -12,4 +12,4 @@ source(system.file("audit_scripts", "36_package_reproduction.R", package = "sigc
 source(system.file("benchmark", "37_simulation_benchmark.R", package = "sigcalib", mustWork = TRUE))
 ```
 
-The first script reads the signature tables in `meta/`, prepared cohorts and `results/audit_primary_loco.csv`. It compares AUCs, null quantiles and replication decisions. The second script simulates its own inputs. Both write under `processed/audit/phase2/` and replace their own output files on repeated runs. Use one worker on Windows. `SIM_REPS` defaults to 200. Lower values are suitable for testing only.
+The first script reads the signature tables in `meta/`, prepared cohorts and `results/audit_primary_loco.csv`. It compares AUCs, null quantiles and replication decisions. The second script simulates its own inputs. Both write under `processed/audit/secondary/` and replace their own output files on repeated runs. Use one worker on Windows. `SIM_REPS` defaults to 200. Lower values are suitable for testing only.

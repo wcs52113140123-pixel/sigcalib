@@ -14,7 +14,7 @@ library(sigcalib)
 cores <- as.integer(Sys.getenv("NCORES", "1"))
 stopifnot(is.finite(cores), cores >= 1L)
 if (.Platform$OS.type == "windows") cores <- 1L
-OUT <- file.path(D, "processed", "audit", "phase2")
+OUT <- file.path(D, "processed", "audit", "secondary")
 dir.create(OUT, recursive = TRUE, showWarnings = FALSE)
 G <- 1000L; B <- 200L; REPS <- as.integer(Sys.getenv("SIM_REPS", "200"))
 grid <- CJ(n_ctrl = c(3, 5, 8, 10, 15, 20, 30, 50), ratio = c(1, 3), k = c(2, 4, 10, 20), shift = c(0, 1, 2),

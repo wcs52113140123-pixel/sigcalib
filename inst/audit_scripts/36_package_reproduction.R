@@ -9,7 +9,7 @@ library(sigcalib)
 cores <- as.integer(Sys.getenv("NCORES", "1"))
 stopifnot(is.finite(cores), cores >= 1L)
 if (.Platform$OS.type == "windows") cores <- 1L
-OUT <- file.path(D, "processed", "audit", "phase2")
+OUT <- file.path(D, "processed", "audit", "secondary")
 input <- file.path(OUT, "cohorts_primary_publication.rds")
 if (!file.exists(input)) input <- file.path(D, "aaa_data", "expression", "loco_cohorts_prepared.rds")
 coh <- readRDS(input)

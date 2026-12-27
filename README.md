@@ -48,7 +48,7 @@ See `vignette("sigcalib")`.
 
 Across 104 signatures and six cohorts, the package and the study engine produced 622 evaluable AUCs with a maximum absolute difference of 5.6 × 10⁻¹⁶. Both identified the same 17 signatures under the lenient rule. The random number seeds differ between implementations, so their null quantiles can differ.
 
-See the [study script guide](inst/audit_scripts/README.md) for the comparison. The companion scripts in this checkout use portable paths. The archived software DOI identifies the release used in the study. The R functions are unchanged.
+See the [study script guide](inst/audit_scripts/README.md) for the comparison. The companion scripts in this checkout use portable paths. The archived software DOI identifies the release used in the study. The R functions are unchanged. The two companion scripts and their documentation have been updated since the original GitHub release to use portable paths and descriptive filenames.
 
 ## Simulation benchmark
 
