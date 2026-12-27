@@ -23,6 +23,8 @@ Null-calibrated benchmarking and quality control of transcriptomic gene signatur
 
 The companion [study repository](https://github.com/wcs52113140123-pixel/AAA-signature-audit-study) contains the genetics, single-cell, deconvolution and Geneformer analyses. See the [study script guide](inst/audit_scripts/README.md) for scope and input requirements.
 
+For the study implementation, use the [archived package](https://doi.org/10.5281/zenodo.25148308) or its [matching source snapshot](https://github.com/wcs52113140123-pixel/sigcalib/tree/33dd00178f6c254df4f28d4121fb1784593389ac). Both include the portable companion scripts. The original release tag predates those path updates. The [study verification instructions](https://github.com/wcs52113140123-pixel/AAA-signature-audit-study#verify-the-study-in-a-temporary-working-directory) cover the deposited AAA and IPF results.
+
 ## Installation
 
 ```r
@@ -52,7 +54,7 @@ See the [study script guide](inst/audit_scripts/README.md) for the comparison. T
 
 ## Simulation benchmark
 
-The [simulation script](inst/benchmark/37_simulation_benchmark.R) evaluates 960 combinations of sample size, case-to-control ratio, signature size, composition shift and effect size, with 200 replicates per combination by default.
+The [simulation script](inst/benchmark/37_simulation_benchmark.R) evaluates 960 combinations of sample size, case-to-control ratio, signature size, composition shift and effect size, with 200 replicates per combination by default. The study benchmark generates its own cohorts and uses prepare_cohort, .score_heldout and matched_null with 200 null sets per replicate. Table S4 reports exact binomial intervals within design cells. The plotting script computes Wilson intervals for pooled proportions in Figure 2a and c. The study repository provides scripts/check_simulation.py to verify these results from the archived data.
 
 ## Tests
 
