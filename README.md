@@ -1,8 +1,8 @@
 # sigcalib
 
-Null-calibrated benchmarking and quality control of transcriptomic gene signatures (R package, version 0.2.0).
+Null-calibrated benchmarking and quality control of transcriptomic gene signatures in R.
 
-**Status:** public release v0.2.0. A Zenodo DOI will be added after the tagged release is archived.
+[Archived software](https://doi.org/10.5281/zenodo.25148308) · [Study scripts and verification data](https://github.com/wcs52113140123-pixel/AAA-signature-audit-study) · [Derived AAA data](https://doi.org/10.5281/zenodo.25148312)
 
 ## What the package does
 
@@ -21,10 +21,7 @@ Null-calibrated benchmarking and quality control of transcriptomic gene signatur
 
 ## What the package does **not** do
 
-The genetic-anchoring components of the accompanying study (MAGMA, coloc, catalogue tiering), the single-cell
-atlas construction, deconvolution (NNLS, BayesPrism) and the Geneformer analysis are **not** implemented here. The
-scripts used for those steps are listed in `inst/audit_scripts/README.md` and are deposited with the analysis
-workflow, not with this package.
+The companion [study repository](https://github.com/wcs52113140123-pixel/AAA-signature-audit-study) contains the genetics, single-cell, deconvolution and Geneformer analyses. See the [study script guide](inst/audit_scripts/README.md) for scope and input requirements.
 
 ## Installation
 
@@ -47,19 +44,15 @@ replication_calls(list(my_signature = a))
 
 See `vignette("sigcalib")`.
 
-## Reproduction of the study's audit
+## Reproduction of the study audit
 
-Version 0.1.0 functions are unchanged in 0.2.0 except that `loco_audit()` gained `return_null = FALSE` (default
-output identical). Phase-2 check (`inst/audit_scripts/36_k13_package_reproduction.R`): all 104 signatures x 6
-cohorts (622 evaluable held-out evaluations) reproduce the audit engine's LOCO AUCs with max |difference| 5.6e-16;
-replication decisions are identical (17/17) even though null draws differ (different seeding). Matched-null q95
-differs between implementations by a median 0.002 (max 0.016) because of RNG seeding.
+Across 104 signatures and six cohorts, the package and the study engine produced 622 evaluable AUCs with a maximum absolute difference of 5.6 × 10⁻¹⁶. Both identified the same 17 signatures under the lenient rule. The random number seeds differ between implementations, so their null quantiles can differ.
+
+See the [study script guide](inst/audit_scripts/README.md) for the comparison. The companion scripts in this checkout use portable paths. The archived software DOI identifies the release used in the study. The R functions are unchanged.
 
 ## Simulation benchmark
 
-`inst/benchmark/37_k14_simulation_benchmark.R` reproduces the operating-characteristics grid (n per group 3-50,
-case:control 1:1 and 3:1, signature size 2-20, composition shift 0-2, specific effect 0-1 SD; 200 replicates per
-cell). Results: `k14_simulation_summary.csv` in the study's analysis outputs.
+The [simulation script](inst/benchmark/37_simulation_benchmark.R) evaluates 960 combinations of sample size, case-to-control ratio, signature size, composition shift and effect size, with 200 replicates per combination by default.
 
 ## Tests
 

@@ -1,7 +1,15 @@
-Scripts of the accompanying study that are *not* part of the package API (they need the study's processed data):
-- 03_audit_engine.R, 04_run_audit.R, 06_summarize_audit.R — audit engine and summaries (engine reproduced by the package, see 36_k13_package_reproduction.R)
-- 12a_bayesprism_reference.py, 12_bayesprism.R — deconvolution
-- 20_run_magma.sh, 21_coloc_abf.R, 25-28_*.py — genetic anchoring (MAGMA, coloc, catalogue)
-- 05_geneformer_isp.py — Geneformer in-silico perturbation
-- phase2/30-38 — Phase-2 robustness analyses requested by review
-These are deposited with the analysis workflow (separate archive) together with environment files and seeds.
+# Study scripts
+
+The [study repository](https://github.com/wcs52113140123-pixel/AAA-signature-audit-study) provides scoring (03, 04, 06), deconvolution (12a, 12), genetic analyses (20–28), Geneformer analysis (05) and sensitivity analyses. Its README lists the required inputs and the limits of reconstruction.
+
+## Running the companion scripts
+
+Install sigcalib from the current checkout and install data.table. Run the following R commands in a fresh copy of the study repository, with the [derived AAA data](https://doi.org/10.5281/zenodo.25148312) extracted so that `aaa_data/expression/loco_cohorts_prepared.rds` exists. Alternatively, stage the verified cohorts with the study repository's staging script.
+
+```r
+Sys.setenv(AAA_AUDIT_ROOT = getwd(), NCORES = "1")
+source(system.file("audit_scripts", "36_package_reproduction.R", package = "sigcalib", mustWork = TRUE))
+source(system.file("benchmark", "37_simulation_benchmark.R", package = "sigcalib", mustWork = TRUE))
+```
+
+The first script reads the signature tables in `meta/`, prepared cohorts and `results/audit_primary_loco.csv`. It compares AUCs, null quantiles and replication decisions. The second script simulates its own inputs. Both write under `processed/audit/phase2/` and replace their own output files on repeated runs. Use one worker on Windows. `SIM_REPS` defaults to 200. Lower values are suitable for testing only.
